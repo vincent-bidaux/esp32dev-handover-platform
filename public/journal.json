@@ -8,6 +8,60 @@
   ],
   "entrees": [
     {
+      "id": "m20261227-140655",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T14:06:55+01:00",
+      "titre": "Version 4 du jeu : les écrans sont dans le programme",
+      "resume": "Le jeu sait maintenant utiliser la matrice et les 4 chiffres. Il reste à finir le montage des écrans et à essayer en vrai.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Matrice : les scores restent toujours visibles, une ligne de points pour chaque joueur"
+        },
+        {
+          "type": "ajout",
+          "texte": "Matrice : un serpent de lumière tourne pendant l'attente, puis B (bleu) ou Y (jaune) quand on gagne un point"
+        },
+        {
+          "type": "ajout",
+          "texte": "Matrice : une croix en cas d'erreur et une grande animation à 5 points"
+        },
+        {
+          "type": "ajout",
+          "texte": "4 chiffres : le temps de réaction, par exemple 0.247, qui clignote vite si c'est un record"
+        },
+        {
+          "type": "ajout",
+          "texte": "Le programme test_ecrans.ino, pour vérifier les fils des écrans avant de jouer"
+        }
+      ],
+      "a_faire": [
+        "Finir le guide « Les écrans », câble USB débranché : puces sur 3.3V (jamais 5V), encoches à gauche",
+        "Lancer test_ecrans.ino et vérifier que toutes les lignes, colonnes et segments s'allument",
+        "Installer ensuite jeu_reflexes_v4.zip : au démarrage, tous les points des deux écrans s'allument une seconde",
+        "Dire ce qui marche ou pas : cette version n'a pas encore été essayée sur la vraie carte"
+      ],
+      "artefacts": [
+        {
+          "nom": "Les écrans",
+          "url": "/jeu-reflexes/ecrans/",
+          "nouveautes": [
+            "Le programme test_ecrans.ino de la dernière étape se télécharge maintenant juste en dessous"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "jeu_reflexes_v4.zip",
+          "url": "/jeu-reflexes/fichiers/jeu_reflexes_v4.zip"
+        },
+        {
+          "nom": "test_ecrans.ino",
+          "url": "/jeu-reflexes/fichiers/test_ecrans.ino"
+        }
+      ]
+    },
+    {
       "id": "m20261227-140228",
       "projet": "jeu-reflexes",
       "date": "2026-12-27T14:02:28+01:00",
