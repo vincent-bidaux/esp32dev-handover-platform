@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Journal ESP32</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e3e3e8,#38383a);--well:light-dark(#f5f5f7,#2c2c2e);--blue:light-dark(#0066cc,#4da3ff);--seg:light-dark(#e4e4e9,#2c2c2e);--on:light-dark(#fff,#636366);
+--ajout:light-dark(#1b7a35,#5fdc80);--ajout-b:light-dark(#e2f6e7,#16371f);--modif:light-dark(#0066cc,#6cb4ff);--modif-b:light-dark(#e3f0fd,#10304f);--corr:light-dark(#a34b00,#ffb566);--corr-b:light-dark(#fdeedd,#452a0c);--ret:light-dark(#c0262d,#ff8a85);--ret-b:light-dark(#fde7e7,#4a1a1b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.08;letter-spacing:-.022em;margin:0}
+header{padding:56px 0 20px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;overflow-x:auto}
+[role=tablist]{display:inline-flex;gap:2px;background:var(--seg);border-radius:12px;padding:3px}
+[role=tab]{font-family:inherit;font-size:15px;font-weight:600;line-height:1;color:var(--ink);background:none;border:0;border-radius:9px;min-height:44px;padding:0 18px;white-space:nowrap;cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--on);box-shadow:0 1px 4px #0002}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.desc{color:var(--mut);margin:12px 0 24px;font-size:19px}
+article{background:var(--card);border-radius:22px;padding:24px;margin:0 0 18px;overflow-wrap:break-word}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;color:var(--mut);font-size:15px}.top b{color:var(--blue);font-weight:600}
+h2{font-size:26px;line-height:1.16;letter-spacing:-.015em;margin:8px 0 6px;text-wrap:balance}article>p{margin:0;max-width:62ch}
+h3{font-size:15px;font-weight:600;color:var(--mut);margin:22px 0 4px}
+ul{list-style:none;margin:0;padding:0}
+.act li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);align-items:start}.act li:first-child{border-top:0}
+.tag{font-size:14px;font-weight:600;line-height:26px;text-align:center;border-radius:8px}
+.ajout{color:var(--ajout);background:var(--ajout-b)}.modif{color:var(--modif);background:var(--modif-b)}.corr{color:var(--corr);background:var(--corr-b)}.ret{color:var(--ret);background:var(--ret-b)}
+.art{background:var(--well);border-radius:16px;padding:18px;margin-top:20px}.art h3{margin:0}.art strong{display:block;font-size:20px;line-height:1.25;margin:2px 0 8px}
+.art li,.todo li{position:relative;padding:3px 0 3px 20px}.art li::before,.todo li::before{content:"";position:absolute;left:4px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.bt{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;font-weight:600;font-size:16px;text-decoration:none;margin:14px 8px 0 0}.bt.p{background:#0071e3;color:#fff}.bt.s{color:var(--blue);background:var(--well)}
+.vide{text-align:center;color:var(--mut);padding:48px 24px}footer{color:var(--mut);font-size:14px;padding:12px 0 48px}
+@media(max-width:480px){article{padding:20px 18px}.act li{grid-template-columns:1fr;gap:4px}.tag{justify-self:start;padding:0 10px}}
+</style></head><body>
+<header><div class="w"><h1>Journal ESP32</h1></div></header>
+<nav aria-label="Projets"><div class="w"><div role="tablist" id="tabs"></div></div></nav>
+<main class="w" id="vue" role="tabpanel"><p class="vide">Chargement du journal…</p></main>
+<footer class="w">Le plus récent est en haut.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const T={ajout:'Ajouté',modif:'Modifié',corr:'Corrigé',ret:'Retiré'};
+const date=s=>{const d=new Date(s);return `<time datetime="${h(s)}">${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'})}, ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})}</time>`};
+const li=(a,f)=>(a||[]).map(f).join('');
+const bloc=(e,i)=>`<article id="${h(e.id)}"><div class="top">${date(e.date)}${i?'':'<b>Le plus récent</b>'}</div><h2>${h(e.titre)}</h2><p>${h(e.resume)}</p>
+${e.actions?.length?`<h3>Ce qui a changé</h3><ul class="act">${li(e.actions,a=>`<li><span class="tag ${h(a.type)}">${T[a.type]||''}</span><span>${h(a.texte)}</span></li>`)}</ul>`:''}
+${e.a_faire?.length?`<h3>À faire</h3><ul class="todo">${li(e.a_faire,x=>`<li>${h(x)}</li>`)}</ul>`:''}
+${li(e.artefacts,a=>`<section class="art"><h3>Nouveau dans le guide</h3><strong>${h(a.nom)}</strong><ul>${li(a.nouveautes,x=>`<li>${h(x)}</li>`)}</ul><a class="bt p" href="${h(a.url)}">Ouvrir le guide</a></section>`)}
+${li(e.fichiers,f=>`<a class="bt s" href="${h(f.url)}" download>Télécharger ${h(f.nom)}</a>`)}</article>`;
+let J;
+const montre=(id,foc)=>{const p=J.projets.find(x=>x.id==id)||J.projets[0],L=J.entrees.filter(e=>e.projet==p.id).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ $('tabs').innerHTML=J.projets.map(x=>`<button role="tab" id="t-${h(x.id)}" data-p="${h(x.id)}" aria-controls="vue" aria-selected="${x==p}" tabindex="${x==p?0:-1}">${h(x.nom)}</button>`).join('');
+ $('vue').setAttribute('aria-labelledby','t-'+p.id);
+ $('vue').innerHTML=`<p class="desc">${h(p.description)}</p>`+(L.map(bloc).join('')||'<article class="vide">Rien pour le moment.</article>');
+ if(foc)$('t-'+p.id).focus()};
+const va=(id,f)=>{history.replaceState(null,'','#'+id);montre(id,f)};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)va(b.dataset.p,1)};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const P=J.projets,i=P.findIndex(x=>x.id==document.activeElement.dataset.p);va(P[(i+d+P.length)%P.length].id,1)};
+addEventListener('hashchange',()=>J&&montre(location.hash.slice(1)));
+fetch('/journal.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{J=j;montre(location.hash.slice(1))}).catch(()=>{$('vue').innerHTML='<p class="vide">Le journal ne se charge pas. Recharge la page.</p>'});
+}
+</script></body></html>

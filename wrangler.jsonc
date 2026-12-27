@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "esp32dev-handover-platform",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "esp32dev.abpq.cc", "custom_domain": true }]
+}

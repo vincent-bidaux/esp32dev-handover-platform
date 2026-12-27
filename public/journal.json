@@ -1,0 +1,86 @@
+{
+  "projets": [
+    {
+      "id": "jeu-reflexes",
+      "nom": "Jeu de réflexes",
+      "description": "Un jeu à deux joueurs avec un ESP32 : boutons, LED, son et écrans."
+    }
+  ],
+  "entrees": [
+    {
+      "id": "m20261227-135544bb",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T13:55:00+01:00",
+      "titre": "Le journal du projet est ouvert",
+      "resume": "Tous les changements du projet arrivent maintenant ici, avec les guides et les fichiers.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Cette page, avec un onglet par projet"
+        },
+        {
+          "type": "ajout",
+          "texte": "Un lien vers le journal en haut de chaque guide"
+        }
+      ]
+    },
+    {
+      "id": "m20261227-135544b",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T13:45:57+01:00",
+      "titre": "Le guide des écrans",
+      "resume": "La suite du montage : la matrice 8×8 et l'afficheur 4 chiffres, sur la même breadboard.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Le guide « Les écrans », en 14 étapes"
+        },
+        {
+          "type": "modif",
+          "texte": "Les boutons bleu et jaune quittent la breadboard et passent au bout de fils"
+        }
+      ],
+      "a_faire": [
+        "Terminer et tester le premier montage avant de commencer celui-ci",
+        "Sortir les pièces de la liste, à l'étape 1"
+      ],
+      "artefacts": [
+        {
+          "nom": "Les écrans",
+          "url": "/jeu-reflexes/ecrans/",
+          "nouveautes": [
+            "Placer les 2 puces 74HC595 et les relier à l'ESP32",
+            "Brancher la matrice et l'afficheur, vus de dos",
+            "Les fils à cocher un par un",
+            "Le test des écrans, étape par étape"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m20261227-135544",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-26T23:40:25+01:00",
+      "titre": "Le guide des boutons, des LED et du son",
+      "resume": "Le premier montage du jeu, expliqué étape par étape sur un dessin de la breadboard.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Le guide « Boutons, LED et son », en 20 étapes"
+        }
+      ],
+      "artefacts": [
+        {
+          "nom": "Boutons, LED et son",
+          "url": "/jeu-reflexes/boutons-led-son/",
+          "nouveautes": [
+            "Poser l'ESP32, les résistances, les LED et les boutons",
+            "Brancher la carte ampli et le haut-parleur",
+            "Une liste à cocher avant de brancher l'USB",
+            "L'installation du programme et le test automatique"
+          ]
+        }
+      ]
+    }
+  ]
+}
