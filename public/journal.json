@@ -8,6 +8,53 @@
   ],
   "entrees": [
     {
+      "id": "m20261227-163741",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T16:37:41+01:00",
+      "titre": "Installer le jeu avec un seul bouton",
+      "resume": "Plus besoin d'Arduino IDE : on branche l'ESP32, on ouvre une page dans Chrome et on clique.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Une page qui installe le jeu dans l'ESP32 depuis Chrome, sur Linux, Mac ou Windows"
+        },
+        {
+          "type": "ajout",
+          "texte": "Un bouton qui montre les messages de l'ESP32, pour comprendre une panne"
+        },
+        {
+          "type": "modif",
+          "texte": "Guide complet, étape 4 : on utilise maintenant cette page"
+        }
+      ],
+      "a_faire": [
+        "Sur Linux, un adulte autorise l'USB une seule fois : c'est expliqué en bas de la page",
+        "Brancher l'ESP32, ouvrir la page dans Chrome et cliquer sur le bouton jaune"
+      ],
+      "artefacts": [
+        {
+          "nom": "Installer le jeu",
+          "url": "/jeu-reflexes/installer/",
+          "nouveautes": [
+            "Un clic pour installer la version 5"
+          ]
+        },
+        {
+          "nom": "Guide complet, de zéro au jeu",
+          "url": "/jeu-reflexes/montage-complet/",
+          "nouveautes": [
+            "L'étape 4 utilise la page d'installation"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "jeu_reflexes_v5.bin",
+          "url": "/jeu-reflexes/fichiers/jeu_reflexes_v5.bin"
+        }
+      ]
+    },
+    {
       "id": "m20261227-161726",
       "projet": "jeu-reflexes",
       "date": "2026-12-27T16:17:26+01:00",
