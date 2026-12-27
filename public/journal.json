@@ -8,6 +8,39 @@
   ],
   "entrees": [
     {
+      "id": "m20261227-140228",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T14:02:28+01:00",
+      "titre": "Version 3 du jeu : moins de pièges, fanfare à la fin",
+      "resume": "Le programme du jeu a changé. La trompette ne sonne plus à chaque point, seulement quand quelqu'un gagne la partie.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Un petit « ding » de deux notes quand on gagne un point"
+        },
+        {
+          "type": "modif",
+          "texte": "La trompette et « VICTORY! » sonnent seulement à 5 points, avec le nom de la couleur gagnante"
+        },
+        {
+          "type": "corr",
+          "texte": "Beaucoup moins de pièges rouges : le plus souvent un ou deux par partie"
+        }
+      ],
+      "a_faire": [
+        "Télécharger jeu_reflexes_v3.zip et le décompresser",
+        "Ouvrir jeu_reflexes_v3.ino dans Arduino IDE, sans séparer les deux fichiers du dossier",
+        "Choisir la carte ESP32S3 Dev Module et le port, puis cliquer sur la flèche",
+        "Jouer une partie pour vérifier le son et les pièges : cette version n'a pas encore été essayée sur la vraie carte"
+      ],
+      "fichiers": [
+        {
+          "nom": "jeu_reflexes_v3.zip",
+          "url": "/jeu-reflexes/fichiers/jeu_reflexes_v3.zip"
+        }
+      ]
+    },
+    {
       "id": "m20261227-135544bb",
       "projet": "jeu-reflexes",
       "date": "2026-12-27T13:55:00+01:00",
