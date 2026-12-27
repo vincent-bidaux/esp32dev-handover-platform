@@ -8,6 +8,47 @@
   ],
   "entrees": [
     {
+      "id": "m20261227-161726",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T16:17:26+01:00",
+      "titre": "Un seul guide, qui repart de zéro",
+      "resume": "On vide la breadboard et on remonte tout dans l'ordre. Après chaque pièce, un petit test dit si elle marche.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Guide complet en 11 étapes : anneau, écran, boutons, puis son"
+        },
+        {
+          "type": "ajout",
+          "texte": "6 tests en chemin : on sait tout de suite quels fils revoir"
+        },
+        {
+          "type": "ret",
+          "texte": "Les anciens guides ne servent plus"
+        }
+      ],
+      "a_faire": [
+        "Ouvrir le guide complet et commencer à l'étape 1",
+        "S'arrêter au premier test qui ne marche pas et dire ce qu'on voit"
+      ],
+      "artefacts": [
+        {
+          "nom": "Guide complet, de zéro au jeu",
+          "url": "/jeu-reflexes/montage-complet/",
+          "nouveautes": [
+            "Un test après chaque pièce",
+            "18 fils en tout, aucune résistance, aucune puce"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "jeu_reflexes_v5.zip",
+          "url": "/jeu-reflexes/fichiers/jeu_reflexes_v5.zip"
+        }
+      ]
+    },
+    {
       "id": "m20261227-161318",
       "projet": "jeu-reflexes",
       "date": "2026-12-27T16:13:18+01:00",
