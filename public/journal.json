@@ -8,6 +8,56 @@
   ],
   "entrees": [
     {
+      "id": "m20261227-161318",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T16:13:18+01:00",
+      "titre": "Version 5 : montage tout simple, 7 fils et aucune résistance",
+      "resume": "Le montage avec les puces était trop compliqué. On le remplace par deux modules du kit : un écran LCD et un anneau de 8 LED.",
+      "actions": [
+        {
+          "type": "ret",
+          "texte": "Les 2 puces, la matrice, les 4 chiffres, les LED et toutes les résistances"
+        },
+        {
+          "type": "ajout",
+          "texte": "Écran LCD : les scores, le tour, le temps de réaction et le record"
+        },
+        {
+          "type": "ajout",
+          "texte": "Anneau de 8 LED : il tourne pendant l'attente, puis s'allume en couleur (rouge = piège)"
+        },
+        {
+          "type": "modif",
+          "texte": "Les deux gros boutons reviennent sur la breadboard"
+        },
+        {
+          "type": "ajout",
+          "texte": "Test intégré : jeu éteint, chaque gros bouton allume l'anneau dans sa couleur"
+        }
+      ],
+      "a_faire": [
+        "Suivre le guide des écrans, refait en 6 étapes, câble USB débranché",
+        "Installer jeu_reflexes_v5.zip",
+        "Dire ce qui marche ou pas : cette version n'a pas encore été essayée sur la vraie carte"
+      ],
+      "artefacts": [
+        {
+          "nom": "Guide 2 : écran LCD et anneau",
+          "url": "/jeu-reflexes/ecrans/",
+          "nouveautes": [
+            "Tout refait : 6 étapes et 7 fils au lieu de 14 étapes",
+            "Une liste de pannes à la dernière étape"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "jeu_reflexes_v5.zip",
+          "url": "/jeu-reflexes/fichiers/jeu_reflexes_v5.zip"
+        }
+      ]
+    },
+    {
       "id": "m20261227-140922",
       "projet": "jeu-reflexes",
       "date": "2026-12-27T14:09:22+01:00",
