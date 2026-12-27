@@ -8,6 +8,65 @@
   ],
   "entrees": [
     {
+      "id": "m20261227-140922",
+      "projet": "jeu-reflexes",
+      "date": "2026-12-27T14:09:22+01:00",
+      "titre": "Récap : où en est le jeu",
+      "resume": "Il y a deux guides à suivre dans l'ordre. La phase 1 est montée et le jeu tourne. La phase 2, les écrans, est en cours.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Phase 1 terminée : boutons, LED, carte ampli et haut-parleur sont branchés, et on a déjà joué"
+        },
+        {
+          "type": "corr",
+          "texte": "La LED multicolore affiche bien le rouge, après une réparation du montage"
+        },
+        {
+          "type": "modif",
+          "texte": "Le jeu a été réglé après les premières parties : attentes plus courtes, moins de pièges, trompette seulement à la fin"
+        },
+        {
+          "type": "ajout",
+          "texte": "Le programme de la phase 2 est prêt (version 4), mais pas encore essayé avec les vrais écrans"
+        }
+      ],
+      "a_faire": [
+        "Suivre le guide de la phase 2 depuis l'étape 1, câble USB débranché, sans refaire la phase 1",
+        "Déplacer les 2 gros boutons au bout de fils, comme l'explique le guide, et brancher les puces sur 3.3V, jamais 5V",
+        "Lancer test_ecrans.ino pour vérifier les fils",
+        "Installer jeu_reflexes_v4.zip et jouer"
+      ],
+      "artefacts": [
+        {
+          "nom": "Guide 1, phase 1 : boutons, LED et son (fait)",
+          "url": "/jeu-reflexes/boutons-led-son/",
+          "nouveautes": [
+            "Le guide de départ, en 20 étapes",
+            "Pour le programme, prendre la version 4 ci-dessous à la place de jeu_reflexes_son"
+          ]
+        },
+        {
+          "nom": "Guide 2, phase 2 : les écrans (en cours)",
+          "url": "/jeu-reflexes/ecrans/",
+          "nouveautes": [
+            "Le nouveau guide, en 14 étapes : la matrice 8×8 et les 4 chiffres",
+            "Une seule breadboard : les écrans et les gros boutons sont au bout de fils"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "test_ecrans.ino",
+          "url": "/jeu-reflexes/fichiers/test_ecrans.ino"
+        },
+        {
+          "nom": "jeu_reflexes_v4.zip",
+          "url": "/jeu-reflexes/fichiers/jeu_reflexes_v4.zip"
+        }
+      ]
+    },
+    {
       "id": "m20261227-140655",
       "projet": "jeu-reflexes",
       "date": "2026-12-27T14:06:55+01:00",
