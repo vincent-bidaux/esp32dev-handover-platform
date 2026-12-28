@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Le compteur Flip 7 : le guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1530);--ink:light-dark(#111a33,#f1f4ff);--soft:light-dark(#e9eefb,#1a2750);--blue:#1450c8;--yel:#ffd21f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2{line-height:1.1;margin:0;text-wrap:balance}
+.w{max-width:1060px;margin:auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff;padding:18px 0 22px}
+header h1{font-size:19px;font-weight:500}
+#bar{display:flex;gap:4px;margin:12px 0 16px}#bar i{flex:1;height:7px;border-radius:4px;background:#ffffff40}#bar i.d{background:var(--yel)}
+#t{font-size:clamp(30px,6vw,44px);font-weight:700}
+#all{margin-top:16px}#all svg{display:block;width:100%;border-radius:8px}
+</style>
+<header><div class="w"><a href="/#compteur-flip7" data-retour style="display:inline-block;padding:6px 0 10px;color:#fff;font-size:16px">← Journal</a><h1>Le compteur Flip 7</h1><div id="bar" aria-hidden="true"></div><h2 id="t" tabindex="-1" aria-live="polite"></h2><div id="all"></div></div></header>
+<style>
+#txt{padding:20px 0 6px;max-width:66ch}#txt ol,#txt ul{padding-left:1.3em;margin:0}#txt li{margin:8px 0}#txt b{font-weight:700}
+.tip{background:var(--yel);color:#111a33;border-radius:10px;padding:12px 14px;margin:14px 0 0}
+#v{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:14px;align-items:start}
+figure{margin:0}figure svg{display:block;width:100%;max-height:560px;border-radius:12px;background:#1450c8}figcaption{font-weight:700;margin-bottom:6px}
+label{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border-radius:10px;background:var(--soft);margin:8px 0;cursor:pointer}input{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:2px solid var(--soft);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+nav .w{display:flex;gap:12px;align-items:center;justify-content:space-between}
+nav button{font:700 17px Rubik,system-ui,sans-serif;border:0;border-radius:12px;min-height:52px;padding:0 20px;background:var(--soft);color:var(--ink);cursor:pointer}#nx{background:var(--yel);color:#111a33;flex:1;max-width:340px}button:disabled{opacity:.35;cursor:default}
+@keyframes p{50%{r:12px;opacity:.35}}.ring{fill:none;stroke:#f0107a;stroke-width:3;animation:p 1.3s infinite}
+.sc{overflow-x:auto;border-radius:12px}#v{grid-template-columns:minmax(0,1fr)}figure .sc svg{max-height:none;border-radius:0}
+.wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;margin-top:14px}.wl label{margin:0}.wl i{width:14px;height:32px;border-radius:7px;flex:none}.wl small{display:block;font-size:14px;opacity:.8}
+.bt{display:inline-block;background:var(--yel);color:#111a33;font-weight:700;border:0;border-radius:12px;padding:13px 18px;margin:8px 8px 0 0;text-decoration:none;font-family:inherit;font-size:17px;cursor:pointer}#txt h3{margin:22px 0 4px;font-size:20px}a{color:light-dark(#1450c8,#9dc0ff)}.bt{color:#111a33}
+</style>
+<main class="w"><div id="txt"></div><div id="v"></div></main>
+<nav><div class="w"><button id="pv">Retour</button><span id="n"></span><button id="nx">Suivant</button></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),X=c=>c*20,Y={P:20,M:40,j:75,i:95,h:115,g:135,f:155,e:215,d:235,c:255,b:275,a:295,p:330,m:350};
+const top='43/TX 44/RX 1 2 42 41 40 39 38 37 36 35 0 45 48 47 21 20 19 GND'.split(' '),bot='3.3V EN 4 5 6 7 15 16 17 18 8 3 46 9 10 11 12 13 14 5V'.split(' ');
+const ct=n=>14+top.indexOf(n),cb=n=>14+bot.indexOf(n);
+const tx=(x,y,s,f=10,c='#222',e='')=>`<text x="${x}" y="${y}" font-size="${f}" fill="${c}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" ${e}>${s}</text>`;
+const R=(x,y,w,h,c,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;
+const ring=(c,r)=>`<circle class="ring" cx="${X(c)}" cy="${Y[r]}" r="8"/>`;
+const wire=(c1,r1,c2,r2,k,s=0)=>{const a=X(c1),b=Y[r1],c=X(c2),d=Y[r2],m=s||Math.min(60,Math.abs(a-c)/6);return `<path d="M${a} ${b}C${a+(c>a?1:-1)*m} ${b+(b>200?22:-22)} ${c-(c>a?1:-1)*m} ${d+(d>200?22:-22)} ${c} ${d}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M${a} ${b}C${a+(c>a?1:-1)*m} ${b+(b>200?22:-22)} ${c-(c>a?1:-1)*m} ${d+(d>200?22:-22)} ${c} ${d}" fill="none" stroke="${k}" stroke-width="5" stroke-linecap="round"/>`+[[a,b],[c,d]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${k}" stroke="#fff"/>`).join('')};
+// base
+let base=R(0,0,1290,370,'#f7f7f2',8);
+for(const [y,k] of [[8,'#d8232a'],[52,'#1769d8'],[318,'#d8232a'],[362,'#1769d8']])base+=R(10,y-1,1262,2.5,k);
+for(const r in Y)for(let c=1;c<64;c++){if('PMpm'.includes(r)&&(c<3||c>61||(c-2)%6==0))continue;base+=R(X(c)-3,Y[r]-3,6,6,'#8b8b86',1)}
+for(let c=15;c<64;c++)base+=tx(X(c),65,c,c>49||c%5==0?9:0,'#555')+tx(X(c),311,c,c>49||c%5==0?9:0,'#555');
+for(const r of 'jihgfedcba')base+=tx(1277,Y[r]+3.5,r,11,'#555');
+base+=R(0,176,1290,18,'#dddcd4');
+for(const [y,s,k] of [[25,'+','#d8232a'],[45,'−','#1769d8'],[335,'+','#d8232a'],[355,'−','#1769d8']])base+=tx(1279,y,s,16,k);
+base+=`<path d="M-60 -6H350V48H295Q265 48 265 104H666Q674 104 674 112V238Q674 246 666 246H265Q265 322 295 322H350V376H-60Z" fill="#1b1f27"/>`;
+top.forEach((s,i)=>{base+=`<circle cx="${X(14+i)}" cy="115" r="4" fill="#d9d9d9"/>`+`<text transform="translate(${X(14+i)+3.5} 124) rotate(90)" font-size="10" fill="#fff" font-family="Rubik,sans-serif" font-weight="700">${s}</text>`});
+bot.forEach((s,i)=>{base+=`<circle cx="${X(14+i)}" cy="235" r="4" fill="#d9d9d9"/>`+`<text transform="translate(${X(14+i)+3.5} 226) rotate(-90)" font-size="10" fill="#fff" font-family="Rubik,sans-serif" font-weight="700">${s}</text>`});
+base+=tx(315,20,'3.3V',11,'#fff')+tx(315,42,'GND',11,'#fff')+tx(315,340,'5V',11,'#fff')+tx(315,362,'GND',11,'#fff');
+base+=R(-50,6,16,360,'#3a404c',2)+R(186,6,16,360,'#3a404c',2)+R(20,300,90,76,'#0c0e12',5)+tx(65,345,'prise ronde',12,'#aaa');
+const res=c=>R(X(c)-1.5,155,3,60,'#aaa')+R(X(c)-7,166,14,38,'#48aadf',5)+['#c22','#c22','#111','#111','#7b4a22'].map((k,i)=>R(X(c)-7,170+i*6.5,14,3.5,k)).join('');
+const esp=R(-46,0,244,372,'#10141c',6,'stroke="#59617a"')+R(-4,-34,160,60,'#222a38',3)+tx(76,-12,'antenne en haut',13,'#fff')+R(-4,24,160,120,'#b9bec6',4)+tx(76,70,'ESP32-S3',18,'#333')+R(45,86,62,48,'#111',6)+'<circle cx="76" cy="110" r="17" fill="#000" stroke="#444" stroke-width="3"/>'+R(4,322,58,62,'#c7ccd3',9)+R(90,322,58,62,'#c7ccd3',9)+tx(76,310,'2 prises USB-C en bas',13,'#fff')+tx(-26,20,'3V3',10,'#fff')+tx(178,20,'TX',10,'#fff')+tx(-26,365,'5V',10,'#fff')+tx(175,365,'GND',10,'#fff');
+const rgb=[52,53,54,55].map(c=>R(X(c)-1,128,2,9,'#aaa')).join('')+R(1030,122,80,26,'#fff',13,'stroke="#777" stroke-width="2"')+tx(1040,139,'R',11,'#d8232a')+tx(1060,139,'long',8)+tx(1080,139,'V',11,'#1c8a36')+tx(1100,139,'B',11,'#1769d8');
+const grn=R(1147,102,46,26,'#43c766',13,'stroke="#137a30" stroke-width="2"')+tx(1159,118,'long',8,'#042')+tx(1182,118,'court',8,'#042');
+const mini=R(1211,147,58,76,'#3a3a3a',6)+'<circle cx="1240" cy="185" r="13" fill="#0c0c0c" stroke="#999" stroke-width="2"/>'+[[61,'f'],[63,'f'],[61,'e'],[63,'e']].map(p=>`<circle cx="${X(p[0])}" cy="${Y[p[1]]}" r="4" fill="#ddd"/>`).join('');
+const big=(c,k)=>R(X(c)-28,137,96,96,'#1c1c1c',8)+R(X(c)-12,153,64,64,k,8)+[[c,'d'],[c+2,'d'],[c,'g'],[c+2,'g']].map(p=>`<circle cx="${X(p[0])}" cy="${Y[p[1]]}" r="4" fill="#ddd"/>`).join('');
+const near=(n,t)=>{const c=t?ct(n):cb(n);return [t?`Départ : au-dessus de « ${n} »`:`Départ : en dessous de « ${n} »`,`${X(c)-110} ${t?55:185} 220 135`,[[c,t?'i':'b']]]};
+const arr=(c,r)=>[`Arrivée : trou ${r}${c}`,`${Math.min(X(c)-110,1080)} ${r=='a'?205:-10} 220 125`,[[c,r]]];
+const w=(t,n,isT,c,r,k,col)=>({t,x:`<ol><li>Prends un fil souple, pointe des deux côtés${col?`, ${col} si possible`:''}.</li><li>Trouve <b>${n}</b> sur la carte noire. Plante une pointe dans un trou libre <b>juste ${isT?'au-dessus':'en dessous'}</b>, dans la même colonne.</li><li>Plante l'autre pointe en <b>${r}${c}</b>.</li></ol>`,s:wire(isT?ct(n):cb(n),isT?'i':'b',c,r,k),v:[near(n,isT),arr(c,r)]});
+const AX=440,AP=['SCK','BCK','DIN','LCK','VCC','GND'],ay=n=>-180+AP.indexOf(n)*18;
+const amp=R(AX,-205,180,130,'#141923',6,'stroke="#59617a"')+AP.map(p=>R(AX-10,ay(p)-2,20,4,'#d9d9d9')+`<text x="${AX+15}" y="${ay(p)+4}" font-size="11" fill="#fff" font-family="Rubik,sans-serif" font-weight="700">${p}</text>`).join('')+['L+','L−','R+','R−'].map((p,i)=>R(AX+58+i*20,-217,4,22,'#d9d9d9')+tx(AX+60+i*20,-182,p,10,'#fff')).join('')+R(AX+142,-212,34,60,'#05070a',4)+tx(AX+110,-130,'carte ampli',13,'#fff')+['L','G','R','G'].map((p,i)=>R(AX+92+i*20,-80,4,16,'#d9d9d9')+tx(AX+94+i*20,-86,p,9,'#fff')).join('');
+const cur=(a,b,c,d,k,p)=>{const D=`M${a} ${b}C${p}`+` ${c} ${d}`;return `<path d="${D}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="${D}" fill="none" stroke="${k}" stroke-width="5" stroke-linecap="round"/><circle cx="${a}" cy="${b}" r="6" fill="${k}" stroke="#fff"/><circle cx="${c}" cy="${d}" r="5" fill="${k}" stroke="#fff"/>`};
+const spk=cur(AX+60,-217,770,-150,'#d8232a',`${AX+60} -262 720 -262`)+cur(AX+80,-217,770,-135,'#222',`${AX+80} -245 700 -240`)+'<circle cx="800" cy="-142" r="46" fill="#23262d" stroke="#c9ccd2" stroke-width="5"/><circle cx="800" cy="-142" r="20" fill="#0c0d10"/>';
+const sg=(p,n,k)=>cur(AX-10,ay(p),X(ct(n)),Y.i,k,`${X(ct(n))} ${ay(p)} ${X(ct(n))} 0`);
+const V='#d8232a',G='#222',A='#0d8f83',B='#ef7d00',C='#8a3fc0';
+const amp5=[['BCK','42','#e8b800'],['DIN','41','#e0559a'],['LCK','40','#8a3fc0']];
+const son=amp+spk+amp5.map(p=>sg(...p)).join('')+cur(AX-10,ay('VCC'),X(cb('5V')),Y.b,V,`${AX-120} -60 800 110`)+cur(AX-10,ay('GND'),X(23),Y.M,G,`${AX-60} -60 ${X(23)} -30`);
+const L={lcd:[['VCC',36,'p',V,'ligne rouge « + » du BAS (5V)',-16],['GND',37,'m',G,'ligne bleue « − » du BAS',16],['SDA',ct('38'),'i',A,'au-dessus de « 38 »',14],['SCL',ct('39'),'i',B,'au-dessus de « 39 »',-14]],
+cl:[['1',cb('14'),'b','#7b4a22','en dessous de « 14 »',0],['2',ct('21'),'i','#d8232a','au-dessus de « 21 »',12],['3',ct('47'),'i','#ef7d00','au-dessus de « 47 »',-12],['4',ct('1'),'i','#c79a00','au-dessus de « 1 »',-12],['5',ct('2'),'i','#1c8a36','au-dessus de « 2 »',12],['6',cb('4'),'b','#1769d8','en dessous de « 4 »',-12],['7',cb('5'),'b','#8a3fc0','en dessous de « 5 »',6],['8',cb('15'),'b','#6b7280','en dessous de « 15 »',8]]};
+const out=w=>{const x=X(w[1]),y=Y[w[2]],dn=y>185,bx=x+w[5],by=dn?418:-40,W=w[0].length*9+8;
+ return `<path d="M${x} ${y}L${bx} ${by}" stroke="#fff" stroke-width="7"/><path d="M${x} ${y}L${bx} ${by}" stroke="${w[3]}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="5.5" fill="${w[3]}" stroke="#fff"/>`+R(bx-W/2,by-11,W,22,w[3],4)+tx(bx,by+4,w[0],11,'#fff')};
+const all=k=>L[k].map(out).join('');
+const pinrow=(k,x,y,names)=>names.map((n,i)=>{const w=L[k].find(q=>q[0]==n);return `<path d="M${x} ${y+i*34}H${x-52}" stroke="${w[3]}" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y+i*34}" r="6" fill="#d9d9d9"/>`+R(x+12,y+i*34-12,46,24,w[3],5)+tx(x+35,y+i*34+5,n,14,'#fff')}).join('');
+const lcdFig=`<svg viewBox="0 0 440 190" role="img" aria-label="Écran LCD">${R(66,8,364,174,'#1f7a45',10)}${R(142,40,274,110,'#20262f',6)}${R(152,54,254,82,'#b9d64b',4)}<text x="162" y="88" font-size="23" fill="#24330a" font-family="monospace" font-weight="700" xml:space="preserve">A 114   B 87</text><text x="162" y="122" font-size="23" fill="#24330a" font-family="monospace" font-weight="700" xml:space="preserve">C 45    D 0</text>${pinrow('lcd',78,42,['GND','VCC','SDA','SCL'])}</svg>`;
+const KEYS=['123A','456B','789C','*0#D'];
+const pad=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${R(0,0,200,216,'#23262d',10)}${KEYS.map((l,i)=>[...l].map((k,j)=>R(12+j*46,14+i*49,38,40,j==3||k=='*'||k=='#'?'#d8232a':'#1769d8',5)+tx(31+j*46,42+i*49,k,22,'#fff')).join('')).join('')}</g>`;
+const padFig=`<svg viewBox="0 0 440 400" role="img" aria-label="Le clavier et sa prise à 8 trous">${R(0,0,440,400,'#e9eefb',12)}${pad(120,10,1)}${L.cl.map((w,i)=>R(181+i*10,226,8,60,'#c9ccd2')).join('')}${R(174,284,92,26,'#111',3)}${L.cl.map((w,i)=>`<path d="M${185+i*10} 300C${185+i*10} 340 ${45+i*50} 325 ${45+i*50} 360" fill="none" stroke="${w[3]}" stroke-width="5"/>`+R(31+i*50,356,28,28,w[3],6)+tx(45+i*50,376,i+1,16,'#fff')).join('')}</svg>`;
+const jeuFig=`<svg viewBox="0 0 440 250" role="img" aria-label="L'écran avec les quatre scores et le clavier">${R(0,0,440,250,'#1a2750',12)}${R(14,60,212,118,'#1f7a45',10)}${R(28,78,184,82,'#b9d64b',4)}<text x="35" y="111" font-size="17" fill="#24330a" font-family="monospace" font-weight="700" xml:space="preserve">A 214 * B 87</text><text x="35" y="143" font-size="17" fill="#24330a" font-family="monospace" font-weight="700" xml:space="preserve">C 45    D 0</text>${pad(236,20,.96)}</svg>`;
+const li=(a,p)=>a.map((s,i)=>`<label for="${p}${i}"><input type="checkbox" id="${p}${i}"><span>${s}</span></label>`).join('');
+const wl=k=>`<div class="wl">${L[k].map((w,i)=>`<label for="${k}${i}"><input type="checkbox" id="${k}${i}"><i style="background:${w[3]}"></i><span><b>${k=='cl'?'Fil '+w[0]+' → '+w[4]:w[0]+' → '+w[4]}</b></span></label>`).join('')}</div>`;
+const f=(vb,cap,marks=[])=>[vb,cap,marks];
+const test=(k,h)=>`<div class="tip"><b>Test ${k}, branche l'USB</b><br>${h}</div>`;
+const off='<p><b>USB débranché.</b></p>';
+const INST='<a class="bt" href="/compteur-flip7/installer/">Installer le compteur</a>';
+const S1=[0,{s:esp}];
+const S=[
+{t:'Fini le papier et le crayon',nu:1,x:`<p>Tu tapes <b>A 1 4</b>, et le joueur A gagne 14 points. Au premier qui passe en tête avec <b>200 points</b> : trompette, et une voix annonce le gagnant !</p><h3>Comment ça marche</h3><ul><li><b>Le clavier</b> a 16 touches mais seulement 8 fils : 4 pour les lignes, 4 pour les colonnes. Appuyer sur une touche relie une ligne et une colonne.</li><li><b>L'ESP32</b> teste chaque fil des centaines de fois par seconde pour trouver quelle touche est appuyée.</li><li><b>L'écran</b> montre toujours les 4 scores.</li></ul><p class="tip">Aucune résistance, aucune puce. Si l'écran et le son sont encore branchés, il reste seulement 8 fils à poser.</p>`,fig:jeuFig,fc:'Le compteur',v:[]},
+{t:'Prépare les pièces',x:`<h3>Ce qu'il faut</h3>`+li(["Le clavier tout plat à 16 touches","L'écran LCD","La carte ampli et le haut-parleur","9 fils avec une pointe d'un côté et un trou de l'autre","8 fils souples avec une pointe des deux côtés"],'m')+`<h3>Un autre jeu est encore monté ?</h3><ol><li>Débranche l'USB.</li><li><b>Laisse l'écran et le son</b>, avec leurs 9 fils.</li><li><b>Le dragon</b> : enlève le capteur, le servo, l'anneau et tous leurs fils.</li><li><b>Le jeu de réflexes</b> : enlève les 3 boutons, l'anneau et tous leurs fils.</li><li>Branche l'USB et installe le nouveau programme : ${INST}</li><li>L'écran dit <b>COMPTEUR FLIP 7</b>, puis <b>Appuie sur 1</b>. Débranche l'USB.</li></ol><button class="bt" data-va="7">Passer directement au clavier</button><h3>Tout est démonté ?</h3><p>Clique sur « suivant », on repart de zéro.</p>`,v:[]},
+{t:"La carte noire et l'ESP32",x:off+li(["Les chiffres de la breadboard vont de 1 à gauche à 63 à droite","L'antenne de l'ESP32 est en haut, les prises USB en bas","3V3 est en face de 3.3V","Tout est enfoncé à fond"],'e')+`<p><b>Pour lire les trous :</b> « au-dessus de 21 » veut dire un trou libre dans la colonne du numéro 21, côté haut.</p>`,v:[f('-80 -50 420 450',"Le bon sens de l'ESP32")]},
+{t:"L'écran : 4 fils",x:off+`<p>Le trou du fil va sur la broche, la pointe dans la breadboard.</p>`+wl('lcd')+`<p class="tip">VCC et GND à ne pas inverser. Lis les noms écrits à côté des broches.</p>`,w:'lcd',fig:lcdFig,fc:"L'écran",v:[f(`${X(14)} -65 540 505`,'Sur la breadboard')]},
+{t:'Le programme',x:`<ol><li>Branche l'USB à l'ordinateur.</li><li>Dans <b>Chrome</b>, clique sur ce bouton :</li></ol>${INST}`+test(1,"L'écran affiche <b>COMPTEUR FLIP 7</b>, puis <b>Appuie sur 1</b>. Le clavier n'est pas encore branché : on continue.")+`<p><b>Écran allumé mais vide ?</b> Tourne doucement la petite vis au dos. <b>Écran éteint ?</b> Revois les 4 fils.</p><p>Le programme reste dans l'ESP32 : plus besoin de le renvoyer.</p>`,v:[]},
+{t:'Le son : 1 prise et 5 fils',x:off+li(["La prise du haut-parleur sur <b>L+ et L−</b> de la carte ampli","BCK → au-dessus de « 42 »","DIN → au-dessus de « 41 »","LCK → au-dessus de « 40 »","VCC → en dessous de « 5V »","GND → ligne bleue « − » du haut"],'s')+`<p>SCK reste vide.</p><p class="tip">Le haut-parleur : uniquement L+ et L−, sinon ça peut abîmer la carte. VCC et GND à ne pas inverser.</p>`+test(2,"Tu entends un <b>ding</b> au démarrage.")+`<p><b>Pas de son ?</b> Revois ces 5 fils et la prise du haut-parleur.</p>`,s:son,v:[f(`${AX-90} -265 460 225`,'Côté carte ampli'),f(`${X(19)-90} 30 240 160`,'Au-dessus de « 42 », « 41 » et « 40 »',[[ct('42'),'i'],[ct('41'),'i'],[ct('40'),'i']]),f(`${X(33)-110} 185 220 135`,'VCC : en dessous de « 5V »',[[cb('5V'),'b']])]},
+{t:'Le clavier : 8 fils',x:off+`<p>Enfonce une pointe de fil souple dans chacun des 8 trous de la prise du clavier. Plante les autres pointes ici :</p>`+wl('cl')+`<p class="tip"><b>L'ordre des 8 fils n'a pas d'importance !</b> Il faut juste un fil dans chacun de ces 8 endroits. Le programme apprend tout seul lequel est lequel. Les couleurs du dessin sont là pour t'aider, les tiennes peuvent être différentes.</p>`,w:'cl',fig:padFig,fc:'Le clavier et sa prise',v:[f(`${X(14)-60} -65 480 505`,'Sur la breadboard')]},
+{t:'Apprends-lui le clavier',nu:1,x:`<p>Branche l'USB. L'écran te demande 7 touches, l'une après l'autre : <b>1, 2, 3, A, 4, 7, *</b>. Appuie bien au milieu de chaque touche.</p>`+test(3,"L'écran dit <b>Clavier pret !</b> puis montre les 4 scores à 0.")+`<h3>Vérifie toutes les touches</h3>`+li(["Tape <b>A 1 4 #</b> : A passe à 14","Tape <b>B 2 5 #</b> : B passe à 25","Tape <b>C 3 6 #</b> : C passe à 36","Tape <b>D 7 8 #</b> puis <b>D 9 0 #</b> : D passe à 78, puis à 168","Tape <b>*</b> : tout revient à 0"],'k')+`<p><b>Une touche ne répond pas ?</b> Un fil est mal enfoncé, dans la prise ou dans la breadboard.</p><p><b>« Oups, on recommence »</b> : ce n'était pas la bonne touche. Recommence à 1.</p><p><b>Tu as déplacé les fils du clavier ?</b> Tiens une touche appuyée en branchant l'USB jusqu'à ce que l'écran demande le 1 : il réapprend tout.</p>`,fig:jeuFig,fc:'',v:[]},
+{t:'On joue !',nu:1,x:`<ul><li><b>A 1 4</b> : ajoute 14 points à A. C'est compté après 3 secondes, ou tout de suite avec <b>#</b>, ou dès que tu tapes la lettre d'un autre joueur.</li><li><b>Tu t'es trompé de nombre ?</b> Retape la même lettre et recommence.</li><li><b>Trop tard, c'est déjà compté ?</b> Appuie sur <b>#</b> : ça annule la dernière action.</li><li><b>*</b> : tout revient à 0, pour une nouvelle partie. Appuyé par erreur ? <b>#</b> remet les scores.</li></ul><h3>La victoire</h3><p>Dès qu'un joueur passe seul en tête avec 200 points ou plus, son score clignote et la voix l'annonce. L'étoile <b>*</b> à côté du score montre qui gagne.</p><p>Dans la règle, on finit de compter la manche : si un autre joueur le dépasse, l'étoile change de place et la voix annonce le nouveau gagnant. En cas d'égalité, pas d'étoile : on rejoue une manche.</p><p>Les scores restent en mémoire, même débranché.</p><h3>Change les réglages</h3><p>Dans <a href="/compteur-flip7/fichiers/compteur_flip7.zip">compteur_flip7.zip</a>, avec Arduino IDE (carte <b>ESP32S3 Dev Module</b>) : <b>VOLUME</b>, <b>POINTS_POUR_GAGNER</b> et <b>VALIDE_APRES</b>.</p><p class="tip">Quelque chose chauffe ou sent bizarre ? Débranche l'USB tout de suite.</p>`,fig:jeuFig,fc:'',v:[]}
+];
+let n=0,ck={};try{n=Math.min(S.length-1,+localStorage.getItem('flip7')||0);ck=JSON.parse(localStorage.getItem('flip7-c')||'{}')}catch(e){}
+const svg=(vb,k,mk=[])=>{let p='';for(let i=0;i<=k;i++)p+=(S[i].s||'')+(S[i].w?all(S[i].w):'');return `<svg viewBox="${vb}" role="img" aria-label="Breadboard">${base}${S1[1].s}${p}${mk.map(m=>ring(...m)).join('')}</svg>`};
+function draw(){const s=S[n];$('t').textContent=s.t;$('txt').innerHTML=s.x;
+ $('all').innerHTML=s.nu?'':svg(n>4?'-70 -275 1370 730':'-70 -65 1370 505',n,(s.v||[]).flatMap(q=>q[2]));
+ $('v').innerHTML=(s.fig?`<figure style="max-width:460px"><figcaption>${s.fc}</figcaption>${s.fig}</figure>`:'')+(s.v||[]).map(q=>`<figure style="max-width:560px"><figcaption>${q[1]}</figcaption>${svg(q[0],n,q[2])}</figure>`).join('');
+ $('bar').innerHTML=S.map((_,i)=>`<i class="${i<=n?'d':''}"></i>`).join('');
+ $('n').textContent=`${n+1} / ${S.length}`;$('pv').disabled=!n;$('nx').disabled=n==S.length-1;$('nx').textContent=n==S.length-1?'Terminé':"C'est fait, suivant";
+ document.querySelectorAll('input').forEach(e=>{e.checked=!!ck[e.id];e.onchange=()=>{ck[e.id]=e.checked;try{localStorage.setItem('flip7-c',JSON.stringify(ck))}catch(x){}}});}
+$('txt').addEventListener('click',e=>{const b=e.target.closest('[data-va]');if(b)go(+b.dataset.va-1-n)});
+const go=d=>{n=Math.max(0,Math.min(S.length-1,n+d));try{localStorage.setItem('flip7',n)}catch(e){}draw();scrollTo(0,0);$('t').focus({preventScroll:true})};
+$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+draw();
+}
+</script></body></html>

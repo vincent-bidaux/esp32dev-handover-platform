@@ -1,6 +1,11 @@
 {
   "projets": [
     {
+      "id": "compteur-flip7",
+      "nom": "Le compteur Flip 7",
+      "description": "Un clavier, un écran et une voix : les points de 4 joueurs, sans papier ni crayon."
+    },
+    {
       "id": "gardien-dragon",
       "nom": "Le gardien du trésor",
       "description": "Un dragon dort devant un bonbon. Vole-le sans te faire voir : c'est « 1, 2, 3, soleil » avec la main."
@@ -12,6 +17,62 @@
     }
   ],
   "entrees": [
+    {
+      "id": "m20261228-232035",
+      "projet": "compteur-flip7",
+      "date": "2026-12-28T23:20:35+01:00",
+      "titre": "Nouveau projet : le compteur Flip 7",
+      "resume": "Tape A 1 4 et le joueur A gagne 14 points. À 200 points, trompette et une voix annonce le gagnant.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Un montage facile : 8 fils pour le clavier, en plus de l'écran et du son. Aucune résistance, aucune puce"
+        },
+        {
+          "type": "ajout",
+          "texte": "Les 8 fils du clavier se branchent dans n'importe quel ordre : le programme apprend tout seul"
+        },
+        {
+          "type": "ajout",
+          "texte": "Un guide en 9 étapes, avec des tests en chemin"
+        },
+        {
+          "type": "ajout",
+          "texte": "Une page qui installe le compteur dans l'ESP32 depuis Chrome, en un clic"
+        }
+      ],
+      "a_faire": [
+        "Un autre jeu est encore monté ? Garder l'écran et le son, enlever le reste : l'étape 2 du guide l'explique",
+        "Dire ce qui marche ou pas : le compteur a été essayé en simulation, pas encore sur la vraie carte"
+      ],
+      "artefacts": [
+        {
+          "nom": "Le guide, de zéro au compteur",
+          "url": "/compteur-flip7/guide/",
+          "nouveautes": [
+            "Le montage, le test de toutes les touches, puis le mode d'emploi",
+            "Un raccourci si l'écran et le son sont encore branchés"
+          ]
+        },
+        {
+          "nom": "Installer le compteur",
+          "url": "/compteur-flip7/installer/",
+          "nouveautes": [
+            "Branche l'ESP32, clique sur le bouton jaune, c'est tout"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "compteur_flip7.zip",
+          "url": "/compteur-flip7/fichiers/compteur_flip7.zip"
+        },
+        {
+          "nom": "compteur_flip7.bin",
+          "url": "/compteur-flip7/fichiers/compteur_flip7.bin"
+        }
+      ]
+    },
     {
       "id": "m20261228-153720",
       "projet": "gardien-dragon",
