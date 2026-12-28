@@ -20,5 +20,6 @@ Ne pas modifier `public/journal.json` à la main pour ajouter un bloc.
 
 - `type` : `ajout`, `modif`, `corr` ou `ret`.
 - `artefacts`, `fichiers`, `a_faire` : facultatifs. Garder le même `slug` pour mettre un guide à jour.
-- Nouvel onglet : nouvel identifiant dans `projet`, plus `"nouveau_projet": { "nom": "…", "description": "…" }`.
+- Nouvel onglet : nouvel identifiant dans `projet`, plus `"nouveau_projet": { "nom": "…", "description": "…" }`. Il se place en premier et devient l'onglet par défaut.
 - Guides existants du projet `jeu-reflexes` : `boutons-led-son`, `ecrans`.
+- Guides existants du projet `gardien-dragon` : `guide`, `installer`, `tete`.

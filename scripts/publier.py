@@ -52,7 +52,7 @@ def applique(e):
     verifie(e, j)
     n = e.get("nouveau_projet")
     if n and e["projet"] not in [p["id"] for p in j["projets"]]:
-        j["projets"].append({"id": e["projet"], "nom": n["nom"], "description": n["description"]})
+        j["projets"].insert(0, {"id": e["projet"], "nom": n["nom"], "description": n["description"]})
     d = PUB / e["projet"]; now = datetime.now(ZoneInfo("Europe/Paris"))
     b = {"id": now.strftime("m%Y%m%d-%H%M%S"), "projet": e["projet"], "date": e.get("date") or now.isoformat(timespec="seconds"),
          "titre": e["titre"], "resume": e["resume"], "actions": e["actions"]}
