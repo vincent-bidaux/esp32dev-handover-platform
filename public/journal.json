@@ -1,12 +1,81 @@
 {
   "projets": [
     {
+      "id": "gardien-dragon",
+      "nom": "Le gardien du trésor",
+      "description": "Un dragon dort devant un bonbon. Vole-le sans te faire voir : c'est « 1, 2, 3, soleil » avec la main."
+    },
+    {
       "id": "jeu-reflexes",
       "nom": "Jeu de réflexes",
       "description": "Un jeu à deux joueurs avec un ESP32 : boutons, LED, son et écrans."
     }
   ],
   "entrees": [
+    {
+      "id": "m20261228-153720",
+      "projet": "gardien-dragon",
+      "date": "2026-12-28T15:37:20+01:00",
+      "titre": "Nouveau projet : le gardien du trésor",
+      "resume": "Avance la main quand le dragon dort. S'il tourne la tête vers toi, ne bouge plus ! Un capteur à ultrasons mesure la distance de ta main et un servo fait tourner la tête.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Un montage facile : 7 fils souples en plus de l'anneau, de l'écran et du son. Aucune résistance, aucune puce"
+        },
+        {
+          "type": "ajout",
+          "texte": "Un guide en 12 étapes, avec un test après chaque pièce"
+        },
+        {
+          "type": "ajout",
+          "texte": "Une page qui installe le jeu dans l'ESP32 depuis Chrome, en un clic"
+        },
+        {
+          "type": "ajout",
+          "texte": "Une tête de dragon à deux faces, à imprimer, en couleur ou à colorier"
+        }
+      ],
+      "a_faire": [
+        "Sur Linux, un adulte autorise l'USB une seule fois, si ce n'est pas déjà fait : c'est expliqué en bas de la page d'installation",
+        "Le jeu de réflexes est encore monté ? Enlever les 3 boutons et passer directement au capteur : l'étape 2 du guide l'explique",
+        "Dire ce qui marche ou pas : le jeu a été essayé en simulation, pas encore sur la vraie carte"
+      ],
+      "artefacts": [
+        {
+          "nom": "Le guide, de zéro au jeu",
+          "url": "/gardien-dragon/guide/",
+          "nouveautes": [
+            "Comment ça marche, le montage, puis les règles",
+            "Un raccourci si le jeu de réflexes est encore monté"
+          ]
+        },
+        {
+          "nom": "Installer le jeu",
+          "url": "/gardien-dragon/installer/",
+          "nouveautes": [
+            "Branche l'ESP32, clique sur le bouton jaune, c'est tout"
+          ]
+        },
+        {
+          "nom": "La tête du dragon à imprimer",
+          "url": "/gardien-dragon/tete/",
+          "nouveautes": [
+            "Une face qui dort, une face qui te regarde"
+          ]
+        }
+      ],
+      "fichiers": [
+        {
+          "nom": "gardien_dragon.zip",
+          "url": "/gardien-dragon/fichiers/gardien_dragon.zip"
+        },
+        {
+          "nom": "gardien_dragon.bin",
+          "url": "/gardien-dragon/fichiers/gardien_dragon.bin"
+        }
+      ]
+    },
     {
       "id": "m20261227-163741",
       "projet": "jeu-reflexes",
