@@ -24,3 +24,4 @@ Ne pas modifier `public/journal.json` à la main pour ajouter un bloc.
 - Guides existants du projet `jeu-reflexes` : `boutons-led-son`, `ecrans`.
 - Guides existants du projet `gardien-dragon` : `guide`, `installer`, `tete`.
 - Guides existants du projet `compteur-flip7` : `guide`, `installer`.
+- Guides existants du projet `bombe-lego` : `guide` (3D autonome : pièces, montage, explosion).
