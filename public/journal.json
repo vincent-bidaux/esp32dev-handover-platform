@@ -1,6 +1,11 @@
 {
   "projets": [
     {
+      "id": "bombe-lego",
+      "nom": "La bombe Lego",
+      "description": "Une bombe en Lego Technic qui s'ouvre sur des flammes quand on tourne la manivelle. Bientôt, un jeu où il faudra la désamorcer."
+    },
+    {
       "id": "compteur-flip7",
       "nom": "Le compteur Flip 7",
       "description": "Un clavier, un écran et une voix : les points de 4 joueurs, sans papier ni crayon."
@@ -17,6 +22,43 @@
     }
   ],
   "entrees": [
+    {
+      "id": "m20261229-220156",
+      "projet": "bombe-lego",
+      "date": "2026-12-29T22:01:56+01:00",
+      "titre": "Nouveau projet : la bombe Lego",
+      "resume": "Un tour de manivelle et la bombe s'ouvre en deux, avec des flammes rouges et jaunes dedans. Première chose à faire : chercher les pièces.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "La bombe en 3D : fais-la tourner avec le doigt, puis fais-la exploser, avec le son"
+        },
+        {
+          "type": "ajout",
+          "texte": "La liste des 154 pièces Lego, avec une image de chacune et une case à cocher"
+        },
+        {
+          "type": "ajout",
+          "texte": "Une notice de montage en 54 étapes, où les pièces se mettent en place toutes seules"
+        }
+      ],
+      "a_faire": [
+        "Chercher les pièces, en commençant par les 14 poutres coudées et les 3 roues de 16 dents",
+        "S'il en manque, copier la liste avec le bouton : la bombe sera adaptée",
+        "Personne ne l'a encore construite en vrai : dire ce qui coince",
+        "Pas pour les moins de 3 ans : les petites pièces et l'élastique peuvent étouffer"
+      ],
+      "artefacts": [
+        {
+          "nom": "La bombe en 3D, les pièces et le montage",
+          "url": "/bombe-lego/guide/",
+          "nouveautes": [
+            "Trois pages : Boum !, Pièces et Montage",
+            "Les pièces cochées et l'étape en cours restent en mémoire sur ton ordinateur"
+          ]
+        }
+      ]
+    },
     {
       "id": "m20261228-232035",
       "projet": "compteur-flip7",
