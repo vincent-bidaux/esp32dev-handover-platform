@@ -23,6 +23,28 @@
   ],
   "entrees": [
     {
+      "id": "m20261229-220434",
+      "projet": "bombe-lego",
+      "date": "2026-12-29T22:04:34+01:00",
+      "titre": "La bombe marche aussi sans la 3D",
+      "resume": "Si un ordinateur n'arrive pas à afficher la 3D, le guide montre des images à la place.",
+      "actions": [
+        {
+          "type": "ajout",
+          "texte": "Une image de secours pour chaque pièce, chaque étape du montage et l'explosion"
+        }
+      ],
+      "artefacts": [
+        {
+          "nom": "La bombe en 3D, les pièces et le montage",
+          "url": "/bombe-lego/guide/",
+          "nouveautes": [
+            "Le guide marche sur tous les ordinateurs, même les anciens"
+          ]
+        }
+      ]
+    },
+    {
       "id": "m20261229-220156",
       "projet": "bombe-lego",
       "date": "2026-12-29T22:01:56+01:00",
